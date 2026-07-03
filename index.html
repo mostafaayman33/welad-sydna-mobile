@@ -888,4 +888,369 @@ function buildStories(){
 var EVENT=new Date('2026-08-28T00:00:00');
 var START=new Date('2026-07-07T00:00:00');
 var TOTAL_DAYS=53;
-var currentModalKe
+var currentModalKey=null;
+var mobChart=null;
+var mobFilter={q:'',phase:'',fmt:''};
+
+// ── THEME ──────────────────────────────────────────────
+function toggleTheme(){
+  var b=document.body;
+  var isDark=b.classList.toggle('dark');
+  localStorage.setItem('wsTheme',isDark?'dark':'light');
+  document.getElementById('theme-btn').textContent=isDark?'☀':'☽';
+  buildMobChart();
+}
+
+// ── HERO / PHASE STRIP ─────────────────────────────────
+function updateHero(){
+  var now=new Date();
+  var diff=Math.ceil((EVENT-now)/(1000*60*60*24));
+  var days=diff>0?diff:0;
+  document.getElementById('mob-days').textContent=days;
+  document.getElementById('hero-days').textContent=days;
+
+  var today=now.toISOString().slice(0,10);
+  var curPhase=null;
+  for(var i=0;i<PHASES.length;i++){
+    if(today>=PHASES[i].start&&today<=PHASES[i].end){curPhase=PHASES[i];break;}
+  }
+  var phaseName=curPhase?curPhase.en:'Campaign Active';
+  document.getElementById('mob-phase-lbl').textContent=phaseName;
+  document.getElementById('hero-phase').textContent=phaseName;
+
+  var elapsed=Math.max(0,(now-START)/(1000*60*60*24));
+  var pct=Math.min(100,Math.round((elapsed/TOTAL_DAYS)*100));
+  document.getElementById('mob-prog').style.width=pct+'%';
+  document.getElementById('mob-pct').textContent=pct+'%';
+}
+
+// ── TAB SWITCHING ──────────────────────────────────────
+function switchTab(tab,btn){
+  document.querySelectorAll('.tab-pane').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('pane-'+tab).classList.add('active');
+  if(btn)btn.classList.add('active');
+  window.scrollTo(0,0);
+  if(tab==='history')buildMobChart();
+}
+
+// ── VIEW PILL (list / calendar) ────────────────────────
+function switchMobView(v,btn){
+  document.querySelectorAll('.view-pane').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.vpill-btn').forEach(function(b){b.classList.remove('active');b.setAttribute('aria-selected','false');});
+  document.getElementById('mv-'+v).classList.add('active');
+  if(btn){btn.classList.add('active');btn.setAttribute('aria-selected','true');}
+}
+
+// ── FILTER / SEARCH ────────────────────────────────────
+function applyMobFilter(){
+  var s=document.getElementById('mob-search');
+  mobFilter.q=s?s.value.trim():'';
+  buildMobPostList();
+}
+function setMobPhase(ph,btn){
+  mobFilter.phase=ph;
+  var wrap=document.getElementById('mob-chips-phase');
+  if(wrap)wrap.querySelectorAll('.filter-chip').forEach(function(b){b.classList.remove('active');});
+  if(btn)btn.classList.add('active');
+  buildMobPostList();
+}
+function setMobFmt(fmt,btn){
+  mobFilter.fmt=fmt;
+  var wrap=document.getElementById('mob-chips-fmt');
+  if(wrap)wrap.querySelectorAll('.filter-chip').forEach(function(b){b.classList.remove('active');});
+  if(btn)btn.classList.add('active');
+  buildMobPostList();
+}
+function postMatchesFilter(key,p){
+  if(mobFilter.phase&&p.phase!==mobFilter.phase)return false;
+  if(mobFilter.fmt&&p.fmt!==mobFilter.fmt)return false;
+  if(mobFilter.q){
+    var q=mobFilter.q.toLowerCase();
+    var hay=((p.titleAr||'')+' '+(p.titleEn||'')+' '+(p.caption||'')+' '+key).toLowerCase();
+    if(hay.indexOf(q)===-1)return false;
+  }
+  return true;
+}
+
+// ── PUBLISHED PROGRESS ─────────────────────────────────
+function updateMobProgress(){
+  var keys=Object.keys(POSTS);var total=keys.length;var done=0;
+  for(var i=0;i<keys.length;i++){if(localStorage.getItem('post_en_'+keys[i])==='1')done++;}
+  var c=document.getElementById('mob-pub-count');
+  var f=document.getElementById('mob-pub-fill');
+  if(c)c.innerHTML='<b>'+done+'</b> / '+total;
+  if(f)f.style.width=(total?Math.round(done/total*100):0)+'%';
+}
+
+// ── COPY CAPTION ───────────────────────────────────────
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).catch(function(){fallbackCopy(t);});
+  }else{fallbackCopy(t);}
+}
+function fallbackCopy(t){
+  var ta=document.createElement('textarea');ta.value=t;
+  ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);
+}
+function flashCopied(btn){
+  if(!btn)return;
+  btn.classList.add('copied');btn.innerHTML='<span aria-hidden="true">✓</span> Copied';
+  setTimeout(function(){btn.classList.remove('copied');btn.innerHTML='<span aria-hidden="true">⧉</span> Copy caption';},1400);
+}
+function copyPostCaption(key,btn){
+  var p=POSTS[key];if(!p)return;
+  copyText(p.caption);flashCopied(btn);
+}
+function copyModalCaption(){
+  if(!currentModalKey)return;
+  var p=POSTS[currentModalKey];if(!p)return;
+  copyText(p.caption);flashCopied(document.getElementById('m-copy-btn'));
+}
+
+// ── PHASE ACCORDION (campaign tab) ────────────────────
+function buildMobPhases(){
+  var el=document.getElementById('mob-phases');
+  if(!el)return;
+  var html='';
+  for(var i=0;i<PHASES.length;i++){
+    var ph=PHASES[i];
+    var typesHtml='<ul class="phase-types">';
+    for(var t=0;t<ph.types.length;t++){typesHtml+='<li>'+ph.types[t]+'</li>';}
+    typesHtml+='</ul>';
+    html+='<div class="phase-acc">';
+    html+='<div class="phase-acc-hdr" onclick="togglePhaseAcc('+i+')">';
+    html+='<div class="phase-hdr-l">';
+    html+='<div class="phase-en">'+ph.en+'</div>';
+    html+='<div class="phase-ar">'+ph.ar+'</div>';
+    html+='<div class="phase-meta-row"><span class="phase-dates-lbl">'+ph.dates+'</span><span class="phase-cadence-lbl">· '+ph.cadence+'</span></div>';
+    html+='</div>';
+    html+='<span class="phase-arr" id="ph-arr-'+i+'">▾</span>';
+    html+='</div>';
+    html+='<div class="phase-acc-body" id="ph-body-'+i+'">';
+    html+='<div class="phase-theme">'+ph.theme+'</div>';
+    html+=typesHtml;
+    html+='<div class="phase-rule">'+ph.rule+'</div>';
+    html+='</div></div>';
+  }
+  el.innerHTML=html;
+}
+function togglePhaseAcc(i){
+  var body=document.getElementById('ph-body-'+i);
+  var arr=document.getElementById('ph-arr-'+i);
+  if(!body)return;
+  var open=body.classList.toggle('open');
+  if(arr)arr.classList.toggle('open',open);
+}
+
+// ── POST LIST ──────────────────────────────────────────
+function fmtClass(fmt){
+  var m={'Reel':'reel','Static':'static','Carousel':'carousel','Story':'story'};
+  return m[fmt]||'static';
+}
+function buildMobPostList(){
+  var el=document.getElementById('mob-post-list');
+  if(!el)return;
+  var html='';
+  var keys=Object.keys(POSTS).sort();
+  var curPh='';
+  var shown=0;
+  for(var k=0;k<keys.length;k++){
+    var key=keys[k];
+    var p=POSTS[key];
+    if(!postMatchesFilter(key,p))continue;
+    shown++;
+    var saved=localStorage.getItem('post_en_'+key)==='1';
+    if(p.phase!==curPh){
+      curPh=p.phase;
+      var phObj=null;
+      for(var pi=0;pi<PHASES.length;pi++){if(PHASES[pi].key===curPh){phObj=PHASES[pi];break;}}
+      if(phObj){
+        html+='<div style="font-size:.56rem;letter-spacing:.13em;text-transform:uppercase;';
+        html+='color:var(--tl);margin:1.1rem 0 .6rem;padding-bottom:.4rem;border-bottom:1px solid var(--bd)">'+phObj.en+'</div>';
+      }
+    }
+    var d=new Date(key+'T00:00:00');
+    var dateStr=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    html+='<div class="post-entry">';
+    html+='<div class="post-entry-hdr" data-pkey="'+key+'" onclick="toggleMobPost(this.dataset.pkey)">';
+    html+='<div class="post-entry-left">';
+    html+='<div class="post-date-fmt">';
+    html+='<span class="post-date">'+dateStr+'</span>';
+    html+='<span class="fmt-badge fmt-'+fmtClass(p.fmt)+'">'+p.fmt.toUpperCase()+'</span>';
+    if(p.script){html+='<span class="fmt-badge" style="background:rgba(192,67,42,.08);color:var(--reel);border:1px solid rgba(192,67,42,.2)">SCRIPTED</span>';}
+    if(saved){html+='<span class="fmt-badge" style="background:rgba(92,60,8,.08);color:var(--gold-m);border:1px solid var(--bd)">✓</span>';}
+    html+='</div>';
+    html+='<div class="post-title-ar-sm">'+p.titleAr+'</div>';
+    html+='<div class="post-title-en-sm">'+p.titleEn+'</div>';
+    html+='</div>';
+    html+='<span class="post-expand-arr" id="mob-arr-'+key+'">▾</span>';
+    html+='</div>';
+    html+='<div class="post-entry-body" id="mob-pb-'+key+'">';
+    html+='<div class="post-mechanic">'+p.mechanic+'</div>';
+    if(p.script){
+      html+='<div class="script-block">';
+      html+='<div class="script-label">SCRIPT / DIRECTION</div>';
+      html+='<div class="script-line"><strong>Scene:</strong> '+p.script.scene+'</div>';
+      html+='<div class="script-line"><strong>Action:</strong> '+p.script.action+'</div>';
+      html+='<div class="script-line"><strong>Audio:</strong> '+p.script.audio+'</div>';
+      html+='<div class="script-line"><strong>Close:</strong> '+p.script.close+'</div>';
+      html+='</div>';
+    }
+    html+='<div class="cap-block-lbl">CAPTION</div>';
+    var capLines=p.caption.replace(/\n/g,'<br>');
+    html+='<div class="cap-ar-block">'+capLines+'</div>';
+    html+='<button class="copy-cap-btn" data-pkey="'+key+'" onclick="copyPostCaption(this.dataset.pkey,this)"><span aria-hidden="true">⧉</span> Copy caption</button>';
+    html+='<div class="status-row" data-pkey="'+key+'" onclick="toggleMobStatus(this.dataset.pkey)">';
+    var boxClass=saved?'status-box done':'status-box';
+    var boxIcon=saved?'✓':'';
+    html+='<div class="'+boxClass+'" id="mob-sb-'+key+'">'+boxIcon+'</div>';
+    html+='<span class="status-lbl">'+( saved?'Published':'Mark as published')+'</span>';
+    html+='</div>';
+    html+='</div></div>';
+  }
+  if(shown===0){html='<div class="filter-empty">No posts match your search.</div>';}
+  el.innerHTML=html;
+}
+function toggleMobPost(key){
+  var body=document.getElementById('mob-pb-'+key);
+  var arr=document.getElementById('mob-arr-'+key);
+  if(!body)return;
+  var open=body.classList.toggle('open');
+  if(arr)arr.classList.toggle('open',open);
+}
+function toggleMobStatus(key){
+  var saved=localStorage.getItem('post_en_'+key)==='1';
+  var newVal=!saved;
+  localStorage.setItem('post_en_'+key,newVal?'1':'0');
+  buildMobPostList();
+  updateMobProgress();
+}
+
+// ── CALENDAR ───────────────────────────────────────────
+function getPhaseForDate(dateStr){
+  for(var i=0;i<PHASES.length;i++){if(dateStr>=PHASES[i].start&&dateStr<=PHASES[i].end)return PHASES[i].key;}
+  return null;
+}
+function buildMobMonth(elId,year,month){
+  var el=document.getElementById(elId);
+  if(!el)return;
+  var firstDay=new Date(year,month-1,1).getDay();
+  var daysInMonth=new Date(year,month,0).getDate();
+  var html='';
+  for(var e=0;e<firstDay;e++){html+='<div class="cal-day empty"></div>';}
+  for(var d=1;d<=daysInMonth;d++){
+    var ds=year+'-'+(month<10?'0':'')+month+'-'+(d<10?'0':'')+d;
+    var ph=getPhaseForDate(ds);
+    var phClass=ph?ph:'';
+    var post=POSTS[ds];
+    var hasPost=!!post;
+    var cls='cal-day'+(phClass?' '+phClass:'')+(hasPost?' has-post':'');
+    if(hasPost){
+      var dotCls='fmt-dot dot-'+fmtClass(post.fmt);
+      html+='<div class="'+cls+'" data-ds="'+ds+'" onclick="openCalModal(this.dataset.ds)">';
+      html+='<span class="day-num">'+d+'</span>';
+      html+='<div class="'+dotCls+'"></div>';
+      html+='</div>';
+    }else{
+      html+='<div class="'+cls+'"><span class="day-num">'+d+'</span></div>';
+    }
+  }
+  el.innerHTML=html;
+}
+function openCalModal(key){
+  if(!POSTS[key])return;
+  openModal(key);
+}
+
+// ── MODAL ──────────────────────────────────────────────
+function openModal(key){
+  var p=POSTS[key];
+  if(!p)return;
+  currentModalKey=key;
+  var d=new Date(key+'T00:00:00');
+  var dateStr=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('m-fmt').textContent=p.fmt.toUpperCase();
+  document.getElementById('m-date').textContent=dateStr;
+  document.getElementById('m-title-ar').textContent=p.titleAr;
+  document.getElementById('m-title-en').textContent=p.titleEn;
+  var scriptWrap=document.getElementById('m-script-wrap');
+  if(p.script){
+    scriptWrap.innerHTML='<div class="modal-script-block"><span class="modal-script-label">SCRIPT / DIRECTION</span>'+
+      '<div class="modal-script-line"><strong>Scene:</strong> '+p.script.scene+'</div>'+
+      '<div class="modal-script-line"><strong>Action:</strong> '+p.script.action+'</div>'+
+      '<div class="modal-script-line"><strong>Audio:</strong> '+p.script.audio+'</div>'+
+      '<div class="modal-script-line"><strong>Close:</strong> '+p.script.close+'</div>'+
+      '</div>';
+  }else{scriptWrap.innerHTML='';}
+  document.getElementById('m-cap-ar').innerHTML=p.caption.replace(/\n/g,'<br>');
+  document.getElementById('m-mech').textContent=p.mechanic;
+  var saved=localStorage.getItem('post_en_'+key)==='1';
+  var sb=document.getElementById('m-status-box');
+  var sl=document.getElementById('m-status-lbl');
+  sb.className='status-box'+(saved?' done':'');
+  sb.textContent=saved?'✓':'';
+  sl.textContent=saved?'Published':'Mark as published';
+  var cb=document.getElementById('m-copy-btn');
+  if(cb){cb.classList.remove('copied');cb.innerHTML='<span aria-hidden="true">⧉</span> Copy caption';}
+  document.getElementById('modal-ov').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(e&&e.target&&e.target.id==='modal-ov'){closeModalDirect();}
+}
+function closeModalDirect(){
+  document.getElementById('modal-ov').classList.remove('open');
+  document.body.style.overflow='';
+  currentModalKey=null;
+}
+function togglePostStatus(){
+  if(!currentModalKey)return;
+  var saved=localStorage.getItem('post_en_'+currentModalKey)==='1';
+  var newVal=!saved;
+  localStorage.setItem('post_en_'+currentModalKey,newVal?'1':'0');
+  var sb=document.getElementById('m-status-box');
+  var sl=document.getElementById('m-status-lbl');
+  sb.className='status-box'+(newVal?' done':'');
+  sb.textContent=newVal?'✓':'';
+  sl.textContent=newVal?'Published':'Mark as published';
+  buildMobPostList();
+  updateMobProgress();
+}
+
+// ── CHART ──────────────────────────────────────────────
+function buildMobChart(){
+  var ctx=document.getElementById('mob-ig-chart');
+  if(!ctx)return;
+  if(mobChart){mobChart.destroy();mobChart=null;}
+  var isDark=document.body.classList.contains('dark');
+  var goldColor=isDark?'#C8A84B':'#5C3C08';
+  var gridColor=isDark?'rgba(200,168,75,.12)':'rgba(94,63,8,.1)';
+  var textColor=isDark?'rgba(240,228,204,.55)':'rgba(58,32,8,.5)';
+  var data={labels:['Reel','Carousel','Static','Story'],datasets:[{data:[10.07,6.2,3.8,4.5],backgroundColor:[goldColor,goldColor+'AA',goldColor+'77',goldColor+'44'],borderRadius:5,borderSkipped:false}]};
+  var opts={responsive:true,plugins:{legend:{display:false}},scales:{x:{ticks:{color:textColor,font:{size:10}},grid:{color:gridColor}},y:{ticks:{color:textColor,font:{size:10},callback:function(v){return v+'%';}},grid:{color:gridColor}}}};
+  mobChart=new Chart(ctx,{type:'bar',data:data,options:opts});
+}
+
+// ── INIT ───────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',function(){
+  var saved=localStorage.getItem('wsTheme');
+  if(saved==='dark'){
+    document.body.classList.add('dark');
+    document.getElementById('theme-btn').textContent='☀';
+  }
+  updateHero();
+  buildMobPhases();
+  buildMobPostList();
+  updateMobProgress();
+  buildMobMonth('mob-cal-jul',2026,7);
+  buildMobMonth('mob-cal-aug',2026,8);
+  buildMobChart();
+  buildStories();
+});
+</script>
+</body>
+</html>
