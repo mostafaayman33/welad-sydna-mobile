@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Welad Sydna · Mawlid 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F5EFD8;--card:#EDE4C5;--card2:#E2D6AB;
+  --gold:#5C3C08;--gold-m:#7A5210;--gold-l:#9B6E18;
+  --text:#1A0E03;--tm:#3A2008;--tl:#8A6830;
+  --bd:rgba(94,63,8,.16);--bdh:rgba(94,63,8,.4);
+  --nav:#F5EFD8;--sh:0 2px 12px rgba(26,14,4,.08);
+  --ph1:#E5CF90;--ph2:#D8BD70;--ph3:#CAAC58;--ph4:#BC9A40;
+  --reel:#C0432A;--carousel:#4A7CAC;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  /* skeuomorphism tokens — aged parchment, gold leaf, wax seal */
+  --skeu-fill:radial-gradient(150% 130% at 28% 8%,#F1E7CB 0%,#E8DBB6 55%,#DECBA0 100%);
+  --skeu-grain:repeating-linear-gradient(115deg,rgba(120,90,40,.03) 0 2px,transparent 2px 5px);
+  --skeu-bd:#CBB588;
+  --skeu-shadow:inset 0 2px 3px rgba(255,251,238,.55),inset 0 -3px 7px rgba(120,90,40,.2),0 4px 12px rgba(60,40,10,.16);
+  --skeu-frame:rgba(138,106,42,.3);
+  --skeu-frame-hi:rgba(255,246,225,.45);
+  --emboss:0 1px 0 rgba(255,251,238,.7),0 -1px 0 rgba(90,64,20,.2);
+  --emboss-deep:0 1px 0 rgba(255,251,238,.85),0 2px 4px rgba(90,64,20,.3);
+  --raised-fill:linear-gradient(#efe4c2,#dcc99b);
+  --raised-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 4px rgba(120,90,40,.26),0 2px 4px rgba(60,40,10,.2);
+  --sunken-shadow:inset 0 2px 5px rgba(120,90,40,.26),inset 0 -1px 0 rgba(255,251,238,.4);
+  --pressed-shadow:inset 0 2px 5px rgba(60,40,10,.4),inset 0 -1px 0 rgba(255,251,238,.25);
+  --chip-drop:0 1px 2px rgba(60,40,10,.2);
+  --seal-fill:radial-gradient(62% 62% at 40% 34%,#c39240 0%,#8a5a1e 60%,#6d4413 100%);
+  --seal-shadow:inset 0 3px 5px rgba(255,224,164,.5),inset 0 -4px 8px rgba(60,30,5,.55),0 3px 7px rgba(40,24,4,.4);
+  --seal-ink:#f4e6c8;
+}
+body.dark{
+  --bg:#110D09;--card:#1D1508;--card2:#271C0C;
+  --gold:#C8A84B;--gold-m:#E0C468;--gold-l:#F0D880;
+  --text:#F0E4CC;--tm:rgba(240,228,204,.75);--tl:rgba(240,228,204,.45);
+  --bd:rgba(200,168,75,.14);--bdh:rgba(200,168,75,.5);
+  --nav:#110D09;--sh:0 2px 16px rgba(0,0,0,.45);
+  --ph1:rgba(200,168,75,.1);--ph2:rgba(200,168,75,.18);
+  --ph3:rgba(200,168,75,.26);--ph4:rgba(200,168,75,.38);
+  --reel:#D4624A;--carousel:#6A9CC4;
+  /* skeuomorphism tokens — aged leather + candlelit gold */
+  --skeu-fill:radial-gradient(150% 130% at 28% 8%,#241A0C 0%,#1C1409 55%,#140E06 100%);
+  --skeu-grain:repeating-linear-gradient(115deg,rgba(200,168,75,.025) 0 2px,transparent 2px 5px);
+  --skeu-bd:rgba(200,168,75,.22);
+  --skeu-shadow:inset 0 1px 0 rgba(200,168,75,.13),inset 0 -3px 9px rgba(0,0,0,.5),0 5px 15px rgba(0,0,0,.5);
+  --skeu-frame:rgba(200,168,75,.16);
+  --skeu-frame-hi:rgba(200,168,75,.06);
+  --emboss:0 1px 1px rgba(0,0,0,.55),0 -1px 0 rgba(200,168,75,.08);
+  --emboss-deep:0 1px 2px rgba(0,0,0,.6),0 -1px 0 rgba(200,168,75,.14);
+  --raised-fill:linear-gradient(#2c210f,#1f1608);
+  --raised-shadow:inset 0 1px 0 rgba(200,168,75,.14),inset 0 -2px 5px rgba(0,0,0,.5),0 2px 5px rgba(0,0,0,.45);
+  --sunken-shadow:inset 0 2px 6px rgba(0,0,0,.5),inset 0 -1px 0 rgba(200,168,75,.07);
+  --pressed-shadow:inset 0 2px 6px rgba(0,0,0,.6),inset 0 -1px 0 rgba(200,168,75,.1);
+  --chip-drop:0 1px 3px rgba(0,0,0,.5);
+  --seal-fill:radial-gradient(62% 62% at 40% 34%,#E6CB74 0%,#A5822E 55%,#5c3f12 100%);
+  --seal-shadow:inset 0 3px 6px rgba(255,232,170,.4),inset 0 -4px 9px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.55);
+  --seal-ink:#1a1305;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:auto;}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Montserrat',sans-serif;font-size:14px;
+  min-height:100vh;min-height:100dvh;
+  transition:background .3s,color .3s;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ── HEADER ──────────────────────────────────────────── */
+.mob-header{
+  background:var(--nav);border-bottom:1px solid var(--bd);
+  padding:calc(var(--safe-t) + .7rem) 1.1rem .7rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.mob-brand{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:1rem;letter-spacing:.04em}
+.mob-header-r{display:flex;align-items:center;gap:.6rem}
+.mob-days{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);line-height:1}
+.mob-days-lbl{font-size:.52rem;color:var(--tl);letter-spacing:.1em;text-transform:uppercase;margin-top:.05rem}
+.mob-theme{background:none;border:1px solid var(--bd);color:var(--gold);font-size:.85rem;
+  width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mob-theme:active{opacity:.65}
+
+/* ── PHASE STRIP ─────────────────────────────────────── */
+.phase-strip{background:var(--card);border-bottom:1px solid var(--bd);
+  padding:.45rem 1.1rem;display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.phase-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.phase-lbl{font-size:.6rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.phase-prog-bar{flex:1;height:2px;background:var(--bd);border-radius:2px;overflow:hidden}
+.phase-prog-fill{height:100%;background:var(--gold);transition:width .5s}
+.phase-pct{font-size:.58rem;color:var(--tl)}
+
+/* ── SCROLL AREA ─────────────────────────────────────── */
+.mob-scroll{display:block;}
+.tab-pane{display:none;padding:1rem 1rem calc(env(safe-area-inset-bottom,0px) + 5.5rem)}
+.tab-pane.active{display:block;}
+
+/* ── BOTTOM NAV ──────────────────────────────────────── */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:var(--nav);border-top:1px solid var(--bd);
+  padding:.35rem 0 calc(env(safe-area-inset-bottom,0px) + .35rem);
+  display:flex;
+}
+.nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.2rem;cursor:pointer;padding:.3rem;border:none;background:none;min-height:44px;
+  transition:opacity .15s}
+.nav-tab:active{opacity:.6}
+.nav-icon{font-size:1.1rem;line-height:1}
+.nav-lbl{font-size:.52rem;letter-spacing:.07em;text-transform:uppercase;color:var(--tl);transition:color .2s}
+.nav-tab.active .nav-lbl{color:var(--gold);font-weight:600}
+.nav-tab.active .nav-icon{filter:sepia(1) saturate(2)}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────── */
+.sec-h2{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);
+  margin-bottom:.9rem;padding-bottom:.45rem;border-bottom:1px solid var(--bd)}
+.sec-h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);margin:.6rem 0 .55rem}
+.body-p{font-size:.75rem;color:var(--tm);line-height:1.75;margin-bottom:.9rem}
+
+/* ── HERO CARD ───────────────────────────────────────── */
+.hero-card{background:var(--card);border:1px solid var(--bd);border-radius:14px;
+  padding:1.4rem 1.2rem;text-align:center;margin-bottom:1rem}
+.hero-num{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;
+  color:var(--gold);line-height:1}
+.hero-sub{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tl);margin:.3rem 0 .2rem}
+.hero-event{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--tm);font-size:.9rem}
+.hero-phase{display:inline-block;margin-top:.75rem;border:1px solid var(--bd);border-radius:20px;
+  padding:.22rem .85rem;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-m)}
+
+/* ── PILLAR CARDS ────────────────────────────────────── */
+.pillar-row{display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.2rem}
+.pillar-card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1rem}
+.pillar-card.star{border-color:var(--gold)}
+.pillar-ar{font-family:'Amiri',serif;font-size:1.15rem;color:var(--gold);direction:rtl;text-align:right}
+.pillar-en{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--tm);font-size:.9rem;margin-bottom:.4rem}
+.pillar-body{font-size:.7rem;color:var(--tm);line-height:1.65}
+
+/* ── PHASE ACCORDION ─────────────────────────────────── */
+.phase-acc{margin-bottom:.65rem;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.phase-acc-hdr{background:var(--card);padding:1rem 1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;min-height:56px}
+.phase-acc-hdr:active{opacity:.8}
+.phase-hdr-l{flex:1}
+.phase-en{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold)}
+.phase-ar{font-family:'Amiri',serif;font-size:.95rem;color:var(--tm);direction:rtl;text-align:right}
+.phase-meta-row{display:flex;align-items:center;gap:.5rem;margin-top:.2rem}
+.phase-dates-lbl{font-size:.58rem;color:var(--tl);letter-spacing:.07em}
+.phase-cadence-lbl{font-size:.58rem;color:var(--gold-m)}
+.phase-arr{font-size:.75rem;color:var(--gold-m);transition:transform .25s;flex-shrink:0}
+.phase-arr.open{transform:rotate(180deg)}
+.phase-acc-body{display:none;background:var(--card2);padding:1rem;border-top:1px solid var(--bd)}
+.phase-acc-body.open{display:block}
+.phase-theme{font-size:.72rem;color:var(--tm);line-height:1.7;margin-bottom:.8rem}
+.phase-rule{font-size:.68rem;color:var(--tm);font-style:italic;padding:.5rem .75rem;
+  background:rgba(94,63,8,.05);border-left:2px solid var(--gold);border-radius:0 6px 6px 0}
+body.dark .phase-rule{background:rgba(200,168,75,.05)}
+.phase-types{margin:.7rem 0;font-size:.7rem;color:var(--tm);line-height:1.7}
+.phase-types li{padding:.15rem 0}
+
+/* ── VIEW PILL TOGGLE ────────────────────────────────── */
+.view-pill-wrap{display:flex;justify-content:center;margin-bottom:1.2rem}
+.view-pill{background:var(--card);border:1px solid var(--bd);border-radius:40px;padding:4px;display:flex}
+.vpill-btn{background:none;border:none;padding:.6rem 1.3rem;border-radius:36px;
+  font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--tl);cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;gap:.35rem;min-height:44px}
+.vpill-btn.active{background:var(--gold);color:var(--bg);font-weight:600;box-shadow:0 1px 5px rgba(0,0,0,.14)}
+.vpill-btn:active:not(.active){opacity:.7}
+.view-pane{display:none}.view-pane.active{display:block}
+
+/* ── POST ENTRY CARDS ────────────────────────────────── */
+.post-entry{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin-bottom:.65rem;overflow:hidden}
+.post-entry-hdr{padding:.9rem 1rem;cursor:pointer;display:flex;align-items:flex-start;
+  gap:.65rem;justify-content:space-between;min-height:56px}
+.post-entry-hdr:active{background:var(--card2)}
+.post-entry-left{flex:1;min-width:0}
+.post-date-fmt{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.3rem}
+.post-date{font-size:.6rem;color:var(--tl);letter-spacing:.05em}
+.fmt-badge{font-size:.53rem;letter-spacing:.07em;text-transform:uppercase;padding:.1rem .42rem;border-radius:10px;font-weight:600;white-space:nowrap}
+.fmt-reel{background:rgba(192,67,42,.12);color:var(--reel);border:1px solid rgba(192,67,42,.22)}
+.fmt-static{background:rgba(92,60,8,.09);color:var(--gold);border:1px solid var(--bd)}
+.fmt-carousel{background:rgba(74,124,172,.12);color:var(--carousel);border:1px solid rgba(74,124,172,.22)}
+.fmt-story{background:rgba(130,50,180,.12);color:#8232B4;border:1px solid rgba(130,50,180,.22)}
+body.dark .fmt-reel{background:rgba(192,67,42,.2)}
+body.dark .fmt-carousel{background:rgba(74,124,172,.2)}
+.post-title-ar-sm{font-family:'Amiri',serif;font-size:1.05rem;color:var(--text);direction:rtl;text-align:right;line-height:1.4}
+.post-title-en-sm{font-size:.63rem;color:var(--tm);margin-top:.18rem}
+.post-expand-arr{font-size:.72rem;color:var(--gold-m);flex-shrink:0;margin-top:.18rem;transition:transform .25s}
+.post-expand-arr.open{transform:rotate(180deg)}
+.post-entry-body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--bd)}
+.post-entry-body.open{display:block}
+.post-mechanic{font-size:.7rem;color:var(--tm);line-height:1.65;padding:.7rem 0;font-style:italic;
+  border-bottom:1px solid var(--bd);margin-bottom:.7rem}
+.script-block{background:rgba(192,67,42,.05);border:1px solid rgba(192,67,42,.14);border-radius:8px;
+  padding:.75rem;margin-bottom:.7rem}
+body.dark .script-block{background:rgba(192,67,42,.09)}
+.script-label{font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--reel);
+  margin-bottom:.45rem;font-weight:600}
+.script-line{font-size:.68rem;color:var(--tm);line-height:1.65;margin-bottom:.3rem}
+.cap-block-lbl{font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tl);margin-bottom:.4rem}
+.cap-ar-block{font-family:'Amiri',serif;font-size:1rem;direction:rtl;text-align:right;
+  color:var(--text);line-height:1.9;padding:.4rem .6rem;background:rgba(94,63,8,.03);border-radius:6px}
+body.dark .cap-ar-block{background:rgba(200,168,75,.04)}
+.status-row{display:flex;align-items:center;gap:.55rem;margin-top:.7rem;cursor:pointer;min-height:44px}
+.status-box{width:20px;height:20px;border:1px solid var(--bd);border-radius:5px;font-size:.75rem;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.status-box.done{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.status-lbl{font-size:.67rem;color:var(--tm)}
+
+/* ── CALENDAR ────────────────────────────────────────── */
+.cal-month-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);margin-bottom:.7rem}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;
+  font-size:.53rem;color:var(--tl);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.25rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:1.5rem}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:5px;font-size:.68rem;position:relative}
+.cal-day.empty{background:transparent}
+.cal-day.ph1{background:var(--ph1)}.cal-day.ph2{background:var(--ph2)}
+.cal-day.ph3{background:var(--ph3)}.cal-day.ph4{background:var(--ph4)}
+.cal-day.has-post{cursor:pointer}
+.cal-day.has-post:active{filter:brightness(.82)}
+.day-num{font-size:.68rem;color:var(--text);line-height:1}
+.fmt-dot{width:5px;height:5px;border-radius:50%;margin-top:2px}
+.dot-reel{background:var(--reel)}.dot-static{background:var(--gold-m)}.dot-carousel{background:var(--carousel)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.legend-item{display:flex;align-items:center;gap:.3rem;font-size:.58rem;color:var(--tl)}
+.legend-dot{width:7px;height:7px;border-radius:50%}
+
+/* ── HISTORY ─────────────────────────────────────────── */
+.perf-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1.1rem;margin-bottom:.75rem}
+.perf-hdr{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
+.plat-tag{font-size:.54rem;letter-spacing:.09em;text-transform:uppercase;padding:.12rem .45rem;
+  border-radius:10px;font-weight:600}
+.ig-tag{background:rgba(200,50,100,.1);color:#B02060;border:1px solid rgba(200,50,100,.18)}
+.fb-tag{background:rgba(30,80,200,.1);color:#1E50C8;border:1px solid rgba(30,80,200,.18)}
+.yt-tag{background:rgba(200,0,0,.1);color:#C00000;border:1px solid rgba(200,0,0,.18)}
+body.dark .ig-tag{color:#E060A0} body.dark .fb-tag{color:#6090E0} body.dark .yt-tag{color:#FF5040}
+.perf-stat{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);line-height:1}
+.perf-stat-lbl{font-size:.56rem;color:var(--tl);letter-spacing:.09em;text-transform:uppercase;margin-bottom:.3rem}
+.perf-title-ar{font-family:'Amiri',serif;font-size:1rem;color:var(--text);direction:rtl;text-align:right}
+.perf-theme{font-size:.67rem;color:var(--tm);font-style:italic;margin-top:.2rem}
+.chart-wrap{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1.1rem;margin-bottom:1rem}
+.chart-lbl{font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tl);margin-bottom:.75rem}
+
+/* ── SPECS ───────────────────────────────────────────── */
+.spec-platform-title{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--tl);
+  margin:1.2rem 0 .65rem;padding-bottom:.4rem;border-bottom:1px solid var(--bd)}
+.spec-card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1rem;margin-bottom:.65rem}
+.spec-card.star{border-color:var(--gold)}
+.spec-fmt-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.65rem}
+.spec-fmt-ico{font-size:.95rem}
+.spec-fmt-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold)}
+.spec-size{text-align:center;background:var(--card2);border-radius:8px;padding:.7rem .5rem;margin-bottom:.5rem}
+.spec-px{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);line-height:1}
+.spec-ratio{font-size:.56rem;color:var(--tl);letter-spacing:.09em;text-transform:uppercase;margin-top:.18rem}
+.spec-note{font-size:.64rem;color:var(--tl);line-height:1.6}
+.spec-note strong{color:var(--tm)}
+.spec-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.5rem}
+.spec-pill{display:inline-block;font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:.12rem .5rem;border-radius:10px;border:1px solid var(--gold);color:var(--gold);margin-left:auto}
+
+/* ── MODAL ───────────────────────────────────────────── */
+.modal-ov{display:none;position:fixed;inset:0;z-index:300;
+  background:rgba(26,14,3,.82);align-items:flex-end;justify-content:center}
+body.dark .modal-ov{background:rgba(0,0,0,.86)}
+.modal-ov.open{display:flex}
+.modal{background:var(--bg);border-radius:20px 20px 0 0;padding:1.4rem 1.2rem;
+  width:100%;max-height:88vh;overflow-y:scroll;-webkit-overflow-scrolling:touch;
+  padding-bottom:calc(var(--safe-b) + 1.4rem)}
+.modal-handle{width:36px;height:4px;background:var(--bd);border-radius:2px;margin:0 auto .9rem;display:block}
+.modal-close-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+.modal-close{background:none;border:1px solid var(--bd);color:var(--tl);cursor:pointer;
+  width:32px;height:32px;border-radius:50%;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.modal-fmt-tag{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l)}
+.modal-date{font-size:.67rem;color:var(--tl);margin-bottom:.55rem;display:block}
+.modal-title-ar{font-family:'Amiri',serif;font-size:1.35rem;color:var(--gold);
+  direction:rtl;text-align:right;display:block;margin-bottom:.18rem}
+.modal-title-en{font-size:.72rem;color:var(--tm);display:block;margin-bottom:.8rem}
+.modal-script-block{background:rgba(192,67,42,.05);border:1px solid rgba(192,67,42,.14);
+  border-radius:8px;padding:.75rem;margin-bottom:.8rem}
+body.dark .modal-script-block{background:rgba(192,67,42,.09)}
+.modal-script-label{font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--reel);margin-bottom:.4rem;font-weight:600;display:block}
+.modal-script-line{font-size:.68rem;color:var(--tm);line-height:1.65;margin-bottom:.3rem}
+.modal-cap-lbl{font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tl);
+  display:block;margin-bottom:.38rem}
+.modal-cap{font-family:'Amiri',serif;font-size:1rem;direction:rtl;text-align:right;
+  color:var(--text);line-height:1.9;padding:.45rem .65rem;background:rgba(94,63,8,.03);border-radius:6px}
+body.dark .modal-cap{background:rgba(200,168,75,.04)}
+.modal-mech{font-size:.67rem;color:var(--tl);font-style:italic;
+  margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--bd)}
+
+/* ── QUICK REF TABLE ─────────────────────────────────── */
+.spec-table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--bd);margin-bottom:1rem}
+.spec-table{width:100%;border-collapse:collapse;font-size:.66rem;min-width:400px}
+.spec-table th{background:var(--card2);padding:.55rem .75rem;text-align:left;
+  color:var(--gold);font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.spec-table td{padding:.48rem .75rem;color:var(--tm);border-top:1px solid var(--bd)}
+.spec-table tr:nth-child(even) td{background:var(--card)}
+.spec-table td:nth-child(3){color:var(--text);font-weight:500}
+
+/* misc */
+.tbc-box{background:var(--card);border:1px dashed var(--bd);border-radius:10px;padding:1.5rem;
+  text-align:center;color:var(--tl);font-size:.75rem}
+.rules-list{list-style:none}
+.rules-list li{font-size:.72rem;color:var(--tm);line-height:1.7;padding:.55rem 0 .55rem .8rem;
+  border-bottom:1px solid var(--bd);border-left:2px solid var(--gold);
+  padding-left:.75rem;margin-bottom:.5rem;background:var(--card);border-radius:0 6px 6px 0}
+.rules-list li strong{color:var(--text);font-weight:600}
+
+/* ── A11Y / FOCUS ────────────────────────────────────── */
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:5px}
+.nav-tab:focus-visible,.vpill-btn:focus-visible,.filter-chip:focus-visible{outline-offset:-2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── PUBLISHED PROGRESS ──────────────────────────────── */
+.pub-progress{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:.85rem 1rem;margin-bottom:1rem}
+.pub-progress-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.55rem;gap:.5rem}
+.pub-progress-lbl{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tl)}
+.pub-progress-count{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--tm);white-space:nowrap}
+.pub-progress-count b{color:var(--gold);font-weight:600}
+.pub-progress-bar{height:4px;background:var(--bd);border-radius:3px;overflow:hidden}
+.pub-progress-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .5s ease}
+
+/* ── SEARCH + FILTER ─────────────────────────────────── */
+.post-filter{margin-bottom:1rem}
+.filter-search{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:10px;
+  padding:.62rem .85rem;font-family:'Montserrat',sans-serif;font-size:.72rem;color:var(--text);
+  margin-bottom:.6rem;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.filter-search::placeholder{color:var(--tl)}
+.filter-search:focus{outline:none;border-color:var(--gold)}
+.filter-chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.filter-chip{background:var(--card);border:1px solid var(--bd);border-radius:20px;
+  padding:.32rem .72rem;font-family:'Montserrat',sans-serif;font-size:.58rem;letter-spacing:.04em;
+  color:var(--tl);cursor:pointer;transition:all .18s;min-height:32px}
+.filter-chip.active{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:600}
+.filter-chip:active:not(.active){opacity:.7}
+.filter-empty{text-align:center;color:var(--tl);font-size:.8rem;padding:2.2rem 1rem;
+  font-family:'Cormorant Garamond',serif;font-style:italic}
+
+/* ── COPY CAPTION ────────────────────────────────────── */
+.copy-cap-btn{display:inline-flex;align-items:center;gap:.4rem;background:none;border:1px solid var(--bd);
+  color:var(--gold);border-radius:8px;padding:.42rem .8rem;font-family:'Montserrat',sans-serif;
+  font-size:.6rem;letter-spacing:.05em;cursor:pointer;margin-top:.6rem;transition:all .18s;min-height:38px}
+.copy-cap-btn:active{opacity:.65}
+.copy-cap-btn.copied{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+/* ── LIVE LINKS ──────────────────────────────────────── */
+.live-links{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--bd)}
+.live-links-lbl{font-size:.56rem;letter-spacing:.13em;text-transform:uppercase;color:var(--tl);margin-bottom:.65rem}
+.live-link{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.7rem .9rem;
+  margin-bottom:.5rem;text-decoration:none;color:var(--gold);transition:border-color .2s;min-height:44px}
+.live-link:active{border-color:var(--gold)}
+.live-link-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;color:var(--gold)}
+.live-link-url{font-size:.55rem;color:var(--tl);letter-spacing:.02em}
+.live-link-arrow{color:var(--gold-m);font-size:.85rem;flex-shrink:0}
+
+/* ══ SKEUOMORPHISM SURFACE LAYER ══════════════════════════
+   Aged parchment · gold leaf · wax seal · carved depth.
+   Extends the palette above; gradients + shadows only (no blur). */
+
+/* — parchment feature cards with carved bevel frame — */
+.hero-card,.perf-card,.pillar-card,.spec-card,.chart-wrap,.pub-progress{
+  background:var(--skeu-grain),var(--skeu-fill);
+  border-color:var(--skeu-bd);
+  box-shadow:var(--skeu-shadow);
+  position:relative;
+}
+.hero-card::after,.perf-card::after,.pillar-card::after,.spec-card::after,.chart-wrap::after,.pub-progress::after{
+  content:"";position:absolute;inset:4px;border-radius:inherit;pointer-events:none;
+  border:1px solid var(--skeu-frame);
+  box-shadow:inset 0 0 0 1px var(--skeu-frame-hi);
+}
+/* — subtler parchment for list rows, headers, links — */
+.post-entry,.phase-acc-hdr,.live-link{
+  background:var(--skeu-grain),var(--skeu-fill);
+  border-color:var(--skeu-bd);
+  box-shadow:var(--skeu-shadow);
+}
+.phase-acc{border-color:var(--skeu-bd)}
+.phase-acc-body{background:var(--skeu-grain),var(--skeu-fill)}
+/* — sunken inlaid panels — */
+.spec-size,.view-pill{box-shadow:var(--sunken-shadow);border-color:var(--skeu-bd)}
+.spec-size{background:var(--skeu-grain),var(--skeu-fill)}
+.view-pill{background:var(--skeu-grain),var(--skeu-fill)}
+
+/* — carved / embossed type — */
+.hero-num{text-shadow:var(--emboss-deep)}
+.mob-days,.perf-stat{text-shadow:var(--emboss)}
+.sec-h2,.sec-h3,.cal-month-title,.spec-fmt-name,.spec-px{text-shadow:var(--emboss)}
+.modal-title-ar{text-shadow:var(--emboss)}
+
+/* — raised medallion pills & badges — */
+.hero-phase{background:var(--raised-fill);border-color:var(--skeu-bd);box-shadow:var(--raised-shadow);color:var(--gold)}
+.spec-pill{background:var(--raised-fill);box-shadow:var(--raised-shadow)}
+.fmt-badge,.plat-tag{box-shadow:inset 0 1px 0 var(--skeu-frame-hi),var(--chip-drop)}
+.vpill-btn.active,.filter-chip.active{box-shadow:var(--pressed-shadow);text-shadow:0 1px 1px rgba(0,0,0,.25)}
+
+/* — inlaid calendar tiles (tinted stone) — */
+.cal-day.ph1,.cal-day.ph2,.cal-day.ph3,.cal-day.ph4{box-shadow:var(--sunken-shadow)}
+.cal-day.has-post{box-shadow:var(--sunken-shadow),inset 0 0 0 1px var(--skeu-frame-hi)}
+.day-num{text-shadow:0 1px 0 rgba(255,251,238,.35)}
+body.dark .day-num{text-shadow:0 1px 1px rgba(0,0,0,.5)}
+
+/* — stamped wax-seal dots — */
+.phase-dot,.legend-dot,.fmt-dot{box-shadow:inset 0 1px 1px rgba(255,240,200,.5),inset 0 -1px 2px rgba(60,30,5,.5),0 1px 1px rgba(0,0,0,.3)}
+
+/* — raised controls; pressed / stamped when active — */
+.copy-cap-btn,.mob-theme,.modal-close{background:var(--raised-fill);box-shadow:var(--raised-shadow)}
+.copy-cap-btn:active,.mob-theme:active{box-shadow:var(--pressed-shadow)}
+.status-box{background:var(--raised-fill);box-shadow:var(--raised-shadow)}
+.status-box.done{background:var(--seal-fill);box-shadow:var(--seal-shadow);border-color:transparent;color:var(--seal-ink)}
+.copy-cap-btn.copied{background:var(--seal-fill);box-shadow:var(--seal-shadow);color:var(--seal-ink);border-color:transparent}
+
+/* — carved chrome: header, phase strip, nav, modal sheet — */
+.mob-header,.phase-strip{background:var(--skeu-grain),var(--nav)}
+.phase-prog-bar,.pub-progress-bar{box-shadow:var(--sunken-shadow)}
+.bottom-nav{background:var(--skeu-grain),var(--nav);box-shadow:0 -3px 14px rgba(60,40,10,.14),inset 0 1px 0 var(--skeu-frame-hi)}
+body.dark .bottom-nav{box-shadow:0 -3px 16px rgba(0,0,0,.5),inset 0 1px 0 var(--skeu-frame-hi)}
+.nav-tab.active .nav-lbl{text-shadow:var(--emboss)}
+.modal{background:var(--skeu-grain),var(--skeu-fill);box-shadow:0 -10px 34px rgba(0,0,0,.45),inset 0 2px 3px var(--skeu-frame-hi)}
+.modal-handle{background:var(--skeu-bd);box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+
+/* — respect reduced motion — */
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ── IDENTITY HADITH (tagline) ── */
+.identity-hadith{text-align:center;margin:0 0 1rem;padding:1rem 1.1rem;border:1px solid var(--skeu-bd);border-radius:12px;background:var(--skeu-grain),var(--skeu-fill);box-shadow:var(--skeu-shadow)}
+.identity-hadith .ar{font-family:'Amiri',serif;font-size:1.02rem;color:var(--gold);direction:rtl;line-height:1.95}
+.identity-hadith .en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.76rem;color:var(--tm);margin-top:.45rem;line-height:1.5}
+
+/* ── STORIES TRACK (light, distinct from the feed) ── */
+.stories-track{margin:1.6rem 0 .4rem}
+.stories-hdr{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.7rem;padding-bottom:.4rem;border-bottom:1px dashed var(--skeu-bd)}
+.stories-hdr .en{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold-m)}
+.stories-hdr .ar{font-family:'Amiri',serif;font-size:.85rem;color:var(--tl);direction:rtl}
+.stories-hdr .tag{margin-left:auto;font-size:.5rem;letter-spacing:.13em;text-transform:uppercase;color:var(--tl);border:1px solid var(--bd);border-radius:10px;padding:.12rem .5rem}
+.stories-strip{display:flex;flex-direction:column;gap:.5rem}
+.story-chip{display:flex;align-items:center;gap:.6rem;background:var(--card2);border:1px dashed var(--skeu-bd);border-radius:12px;padding:.5rem .7rem;min-height:44px}
+.story-seal{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--seal-fill);box-shadow:var(--seal-shadow);color:var(--seal-ink);font-family:'Amiri',serif;font-size:.92rem;line-height:1}
+.story-txt{display:flex;flex-direction:column;min-width:0}
+.story-line{font-family:'Amiri',serif;font-size:.85rem;color:var(--tm);direction:rtl;text-align:right;line-height:1.5}
+.story-date{font-size:.52rem;color:var(--tl);letter-spacing:.05em;margin-top:.15rem;text-align:right;direction:rtl}
+.stories-note{font-size:.63rem;color:var(--tl);line-height:1.6;margin-top:.65rem;font-style:italic}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="mob-header">
+  <div>
+    <div class="mob-brand">Welad Sydna · ولاد سيدنا</div>
+  </div>
+  <div class="mob-header-r">
+    <div style="text-align:center">
+      <div class="mob-days" id="mob-days">—</div>
+      <div class="mob-days-lbl">days left</div>
+    </div>
+    <button class="mob-theme" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">☽</button>
+  </div>
+</div>
+
+<!-- PHASE STRIP -->
+<div class="phase-strip">
+  <div class="phase-dot"></div>
+  <div class="phase-lbl" id="mob-phase-lbl">Campaign Active</div>
+  <div class="phase-prog-bar"><div class="phase-prog-fill" id="mob-prog" style="width:0%"></div></div>
+  <div class="phase-pct" id="mob-pct">0%</div>
+</div>
+
+<!-- SCROLL AREA -->
+<div class="mob-scroll" id="mob-scroll">
+
+  <!-- TAB: CAMPAIGN -->
+  <div class="tab-pane active" id="pane-campaign">
+    <div class="hero-card">
+      <div class="hero-num" id="hero-days">—</div>
+      <div class="hero-sub">days until the night</div>
+      <div class="hero-event">August 28 · Cairo (venue TBD)</div>
+      <div class="hero-phase" id="hero-phase">Campaign Active</div>
+    </div>
+
+    <div class="identity-hadith">
+      <div class="ar">هم قومٌ تحابوا بروح الله على غير أرحام بينهم، فإن وجوههم لنور، وإنهم لعلى نور</div>
+      <div class="en">A people who came to love one another by the spirit of God, with no kinship between them — their faces are light, and they are upon light.</div>
+    </div>
+
+    <h2 class="sec-h2">Who We Are</h2>
+    <p class="body-p">Welad Sydna is a non-profit chanting group rooted in the Egyptian Sufi tradition. We perform devotional songs (مدائح) honouring the Prophet in the spirit of communal remembrance — not performance, not entertainment, but presence.</p>
+    <p class="body-p">The Mawlid 2026 event on August 28 is our most significant gathering to date. This campaign brings the right people — those who feel the call — into the room. 100% organic, 53 campaign days, 3 phases.</p>
+
+    <h2 class="sec-h2">Design Direction</h2>
+    <div class="pillar-row">
+      <div class="pillar-card star">
+        <div class="pillar-ar">الحضور</div>
+        <div class="pillar-en">Presence</div>
+        <div class="pillar-body">Warmth over production. Grain, candlelight, close faces — never studio gloss.</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-ar">الأصالة</div>
+        <div class="pillar-en">Authenticity</div>
+        <div class="pillar-body">No scripts that sound scripted. No poses that look posed. Real moments only.</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-ar">الصمت</div>
+        <div class="pillar-en">Silence</div>
+        <div class="pillar-body">We break silence intentionally. Scarcity is a design choice, not a failure.</div>
+      </div>
+    </div>
+
+    <h2 class="sec-h2">The Three Phases</h2>
+    <div id="mob-phases"></div>
+
+  </div>
+
+  <!-- TAB: CONTENT -->
+  <div class="tab-pane" id="pane-content">
+    <div class="pub-progress" id="mob-pub-progress" role="status" aria-label="Publishing progress">
+      <div class="pub-progress-top">
+        <span class="pub-progress-lbl">Published</span>
+        <span class="pub-progress-count" id="mob-pub-count"><b>0</b> / 25</span>
+      </div>
+      <div class="pub-progress-bar"><div class="pub-progress-fill" id="mob-pub-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="view-pill-wrap">
+      <div class="view-pill" role="tablist" aria-label="Content view">
+        <button class="vpill-btn" id="vp-list" role="tab" aria-selected="false" onclick="switchMobView('list',this)">📋 All Posts</button>
+        <button class="vpill-btn active" id="vp-cal" role="tab" aria-selected="true" onclick="switchMobView('cal',this)">📅 Calendar</button>
+      </div>
+    </div>
+
+    <div class="view-pane" id="mv-list">
+      <div class="post-filter">
+        <input type="search" id="mob-search" class="filter-search" placeholder="Search titles &amp; captions…" aria-label="Search posts" oninput="applyMobFilter()">
+        <div class="filter-chips" id="mob-chips-phase" role="group" aria-label="Filter by phase">
+          <button class="filter-chip active" data-phase="" onclick="setMobPhase('',this)">All phases</button>
+          <button class="filter-chip" data-phase="ph1" onclick="setMobPhase('ph1',this)">Awakening</button>
+          <button class="filter-chip" data-phase="ph2" onclick="setMobPhase('ph2',this)">Gathering</button>
+          <button class="filter-chip" data-phase="ph3" onclick="setMobPhase('ph3',this)">The Night</button>
+        </div>
+        <div class="filter-chips" id="mob-chips-fmt" style="margin-top:.4rem" role="group" aria-label="Filter by format">
+          <button class="filter-chip active" data-fmt="" onclick="setMobFmt('',this)">All formats</button>
+          <button class="filter-chip" data-fmt="Reel" onclick="setMobFmt('Reel',this)">Reel</button>
+          <button class="filter-chip" data-fmt="Static" onclick="setMobFmt('Static',this)">Static</button>
+          <button class="filter-chip" data-fmt="Carousel" onclick="setMobFmt('Carousel',this)">Carousel</button>
+        </div>
+      </div>
+      <div id="mob-post-list"></div>
+    </div>
+
+    <div class="view-pane active" id="mv-cal">
+      <div class="cal-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--ph1)"></div>Awakening</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--ph2)"></div>Gathering</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--ph3)"></div>The Night</div>
+        <div class="legend-item"><div class="legend-dot dot-reel"></div>Reel</div>
+        <div class="legend-item"><div class="legend-dot dot-carousel"></div>Carousel</div>
+      </div>
+      <div class="cal-month-title">July 2026</div>
+      <div class="cal-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+      <div class="cal-grid" id="mob-cal-jul"></div>
+      <div class="cal-month-title">August 2026</div>
+      <div class="cal-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+      <div class="cal-grid" id="mob-cal-aug"></div>
+    </div>
+
+    <div class="stories-track">
+      <div class="stories-hdr"><span class="en">Stories</span><span class="ar">القمر — العدّ التنازلي</span><span class="tag">Final week</span></div>
+      <div class="stories-strip" id="stories-strip"></div>
+      <p class="stories-note">Companion stories run on post days — one verse or a 5-second clip from that day's post, never a repeat of the feed caption.</p>
+    </div>
+  </div>
+
+  <!-- TAB: HISTORY -->
+  <div class="tab-pane" id="pane-history">
+    <p class="body-p" style="margin-bottom:1.2rem">Our best-performing content across platforms — what worked and why.</p>
+
+    <h2 class="sec-h2">Instagram</h2>
+    <div class="perf-card">
+      <div class="perf-hdr"><span class="plat-tag ig-tag">IG</span><span class="fmt-badge fmt-reel">REEL</span></div>
+      <div class="perf-stat">10.07%</div>
+      <div class="perf-stat-lbl">ENGAGEMENT RATE · 596 LIKES · 33 COMMENTS</div>
+      <div class="perf-title-ar">طَاطَا الْقَمَرُ لِأَحْمَدَ ﷺ وَانْشَقَّ نِصْفَيْنِ</div>
+      <div class="perf-theme">"Laylat Al-Qadr 2026 announcement reel — the standout, ~10× channel average"</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-hdr"><span class="plat-tag ig-tag">IG</span><span class="fmt-badge fmt-reel">REEL</span></div>
+      <div class="perf-stat">48</div>
+      <div class="perf-stat-lbl">LIKES</div>
+      <div class="perf-title-ar">عِيدُوا عَلَيَّ الْوِصَالَ عِيدُوا</div>
+      <div class="perf-theme">"Same-day Laylat Al-Qadr 2026 companion reel"</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-hdr"><span class="plat-tag ig-tag">IG</span><span class="fmt-badge fmt-carousel">CAROUSEL</span></div>
+      <div class="perf-stat">26</div>
+      <div class="perf-stat-lbl">LIKES</div>
+      <div class="perf-title-ar">هِيَ لَيْلَةٌ يَفْتَحُ اللَّهُ فِيهَا أَبْوَابَ السَّمَاءِ</div>
+      <div class="perf-theme">"Same-day Laylat Al-Qadr 2026 announcement post"</div>
+    </div>
+
+    <h2 class="sec-h2">Facebook</h2>
+    <div class="perf-card">
+      <div class="perf-hdr"><span class="plat-tag fb-tag">FB</span><span class="fmt-badge fmt-reel">REEL</span></div>
+      <div class="perf-stat">1,200</div>
+      <div class="perf-stat-lbl">LIKES · 94 SHARES · 60 COMMENTS</div>
+      <div class="perf-title-ar">طَاطَا الْقَمَرُ لِأَحْمَدَ ﷺ وَانْشَقَّ نِصْفَيْنِ</div>
+      <div class="perf-theme">"Moon reel — Laylat Al-Qadr 2026 · reached ~33% of followers"</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-hdr"><span class="plat-tag fb-tag">FB</span><span class="fmt-badge fmt-static">STATIC</span></div>
+      <div class="perf-stat">83</div>
+      <div class="perf-stat-lbl">SHARES</div>
+      <div class="perf-title-ar">عامان من الحب</div>
+      <div class="perf-theme">"Anniversary announcement"</div>
+    </div>
+
+    <h2 class="sec-h2">YouTube</h2>
+    <div class="perf-card">
+      <div class="perf-hdr"><span class="plat-tag yt-tag">YT</span><span class="fmt-badge fmt-static" style="background:none;border-color:var(--bd)">LONG FORM</span></div>
+      <div class="perf-stat">17K</div>
+      <div class="perf-stat-lbl">VIEWS</div>
+      <div class="perf-title-ar">نحنُ في ساحةِ الحسينِ نَزلنا</div>
+      <div class="perf-theme">"Top video — full chant recording"</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-hdr"><span class="plat-tag yt-tag">YT</span><span class="fmt-badge fmt-static" style="background:none;border-color:var(--bd)">LONG FORM</span></div>
+      <div class="perf-stat">13K</div>
+      <div class="perf-stat-lbl">VIEWS · CHANNEL TOTAL ~65K / 13 VIDEOS</div>
+      <div class="perf-title-ar">يا نور النبي يا نور</div>
+      <div class="perf-theme">"#2 video — full chant recording"</div>
+    </div>
+
+    <h2 class="sec-h2">What Works</h2>
+    <ul class="rules-list">
+      <li><strong>Atmospheric over polished.</strong> High-performing content has ambient sound, warm low light, no graphics.</li>
+      <li><strong>Arabic captions win.</strong> Every top post used Arabic as the primary caption language.</li>
+      <li><strong>Percussion is the visual magnet.</strong> Close-ups of hands on the duff pull the most saves and profile visits.</li>
+      <li><strong>Short Reels, long YouTube.</strong> IG/FB: 15–30 sec. YouTube: 8–20 min full recordings. Never swap.</li>
+    </ul>
+
+    <div class="chart-wrap" style="margin-top:1.2rem">
+      <div class="chart-lbl">IG ENGAGEMENT BY FORMAT</div>
+      <canvas id="mob-ig-chart"></canvas>
+    </div>
+  </div>
+
+  <!-- TAB: SPECS -->
+  <div class="tab-pane" id="pane-specs">
+    <div class="spec-platform-title">INSTAGRAM</div>
+
+    <div class="spec-card">
+      <div class="spec-fmt-row"><span class="spec-fmt-ico">📸</span><span class="spec-fmt-name">Feed Post</span></div>
+      <div class="spec-grid-2">
+        <div class="spec-size" style="border:1px solid var(--gold)">
+          <div class="spec-px">1080 × 1350</div>
+          <div class="spec-ratio">4:5 · RECOMMENDED</div>
+        </div>
+        <div class="spec-size">
+          <div class="spec-px">1080 × 1080</div>
+          <div class="spec-ratio">1:1 · SQUARE</div>
+        </div>
+      </div>
+      <div class="spec-note">Max <strong>30 MB</strong> · JPG or PNG · Carousel uses same specs per slide</div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-fmt-row"><span class="spec-fmt-ico">🎬</span><span class="spec-fmt-name">Reel</span></div>
+      <div class="spec-size" style="border:1px solid var(--gold)">
+        <div class="spec-px">1080 × 1920</div>
+        <div class="spec-ratio">9:16 · FULL SCREEN VERTICAL</div>
+      </div>
+      <div class="spec-note">Max <strong>90 seconds</strong> · MP4 / MOV · Safe zone: keep key content within <strong>1080 × 1420</strong> (top &amp; bottom 250px are UI)</div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-fmt-row"><span class="spec-fmt-ico">⏱</span><span class="spec-fmt-name">Story</span></div>
+      <div class="spec-size">
+        <div class="spec-px">1080 × 1920</div>
+        <div class="spec-ratio">9:16</div>
+      </div>
+      <div class="spec-note"><strong>15 sec</strong> per slide · Keep text within safe zone — top &amp; bottom 250px are UI · Same dimensions as Reel</div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-fmt-row"><span class="spec-fmt-ico">🖼</span><span class="spec-fmt-name">Carousel</span></div>
+      <div class="spec-size" style="border:1px solid var(--gold)">
+        <div class="spec-px">1080 × 1350</div>
+        <div class="spec-ratio">4:5 · RECOMMENDED PER SLIDE</div>
+      </div>
+      <div class="spec-note">Up to <strong>10 slides</strong> · All slides must be same ratio · First slide = explore thumbnail</div>
+    </div>
+
+    <div class="spec-platform-title">FACEBOOK</div>
+
+    <div class="spec-card">
+      <div class="spec-fmt-row"><span class="spec-fmt-ico">📝</span><span class="spec-fmt-name">Feed Post</span></div>
+      <div class="spec-grid-2">
+        <div class="spec-size" style="border:1px solid var(--gold)">
+          <div class="spec-px">1200 × 630</div>
+          <div class="spec-ratio">1.91:1 · RECOMMENDED</div>
+        </div>
+        <div class="spec-size">
+          <div class="spec-px">1080 × 1080</div>
+          <div class="spec-ratio">1:1 · SQUARE</div>
+        </div>
+      </div>
+      <div class="spec-note">JPG / PNG · Max <strong>8 MB</strong></div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-fmt-row"><span class="spec-fmt-ico">🎬</span><span class="spec-fmt-name">Reel</span></div>
+      <div class="spec-size" style="border:1px solid var(--gold)">
+        <div class="spec-px">1080 × 1920</div>
+        <div class="spec-ratio">9:16 · SAME FILE AS IG REEL</div>
+      </div>
+      <div class="spec-note">Max <strong>90 seconds</strong> · UI overlays bottom 250px — keep captions above</div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-fmt-row"><span class="spec-fmt-ico">⏱</span><span class="spec-fmt-name">Story</span></div>
+      <div class="spec-size">
+        <div class="spec-px">1080 × 1920</div>
+        <div class="spec-ratio">9:16 · SAME FILE AS IG STORY</div>
+      </div>
+      <div class="spec-note"><strong>15 sec</strong> per slide · Safe zone: top 14% and bottom 20% are UI</div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-fmt-row"><span class="spec-fmt-ico">🖼</span><span class="spec-fmt-name">Page Cover Photo</span></div>
+      <div class="spec-size" style="border:1px solid var(--gold)">
+        <div class="spec-px">1640 × 624</div>
+        <div class="spec-ratio">~2.63:1 · RENDERS AT 820 × 312</div>
+      </div>
+      <div class="spec-note">Design at <strong>1640 × 624</strong> for retina displays · Min accepted: 851 × 315</div>
+    </div>
+
+    <div class="spec-card star">
+      <div class="spec-fmt-row">
+        <span class="spec-fmt-ico">📅</span>
+        <span class="spec-fmt-name">Event Cover</span>
+        <span class="spec-pill">NEEDED FOR AUG 28</span>
+      </div>
+      <div class="spec-grid-2">
+        <div class="spec-size" style="border:1px solid var(--gold)">
+          <div class="spec-px">1920 × 1005</div>
+          <div class="spec-ratio">RECOMMENDED</div>
+        </div>
+        <div class="spec-size">
+          <div class="spec-px">1200 × 628</div>
+          <div class="spec-ratio">MINIMUM</div>
+        </div>
+      </div>
+      <div class="spec-note">Create once venue is confirmed. This is the highest-visibility asset on the FB Event page.</div>
+    </div>
+
+    <div class="spec-platform-title">QUICK REFERENCE</div>
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead><tr><th>Platform</th><th>Format</th><th>Pixels</th><th>Ratio</th></tr></thead>
+        <tbody>
+          <tr><td>IG</td><td>Feed Post</td><td>1080 × 1350</td><td>4:5</td></tr>
+          <tr><td>IG</td><td>Feed Post</td><td>1080 × 1080</td><td>1:1</td></tr>
+          <tr><td>IG</td><td>Reel</td><td>1080 × 1920</td><td>9:16</td></tr>
+          <tr><td>IG</td><td>Story</td><td>1080 × 1920</td><td>9:16</td></tr>
+          <tr><td>IG</td><td>Carousel</td><td>1080 × 1350</td><td>4:5</td></tr>
+          <tr><td>FB</td><td>Feed Post</td><td>1200 × 630</td><td>1.91:1</td></tr>
+          <tr><td>FB</td><td>Feed Post</td><td>1080 × 1080</td><td>1:1</td></tr>
+          <tr><td>FB</td><td>Reel</td><td>1080 × 1920</td><td>9:16</td></tr>
+          <tr><td>FB</td><td>Story</td><td>1080 × 1920</td><td>9:16</td></tr>
+          <tr><td>FB</td><td>Page Cover</td><td>1640 × 624</td><td>~2.63:1</td></tr>
+          <tr><td>FB</td><td>Event Cover</td><td>1920 × 1005</td><td>1.91:1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- end mob-scroll -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-tab active" id="nav-campaign" onclick="switchTab('campaign',this)">
+    <span class="nav-icon">🕌</span><span class="nav-lbl">Campaign</span>
+  </button>
+  <button class="nav-tab" id="nav-content" onclick="switchTab('content',this)">
+    <span class="nav-icon">✍️</span><span class="nav-lbl">Content</span>
+  </button>
+  <button class="nav-tab" id="nav-history" onclick="switchTab('history',this)">
+    <span class="nav-icon">📊</span><span class="nav-lbl">History</span>
+  </button>
+  <button class="nav-tab" id="nav-specs" onclick="switchTab('specs',this)">
+    <span class="nav-icon">📐</span><span class="nav-lbl">Specs</span>
+  </button>
+</div>
+
+<!-- MODAL (bottom sheet) -->
+<div class="modal-ov" id="modal-ov" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <span class="modal-handle"></span>
+    <div class="modal-close-row">
+      <span class="modal-fmt-tag" id="m-fmt"></span>
+      <button class="modal-close" onclick="closeModalDirect()" aria-label="Close">&times;</button>
+    </div>
+    <span class="modal-date" id="m-date"></span>
+    <span class="modal-title-ar" id="m-title-ar"></span>
+    <span class="modal-title-en" id="m-title-en"></span>
+    <div id="m-script-wrap"></div>
+    <span class="modal-cap-lbl">CAPTION</span>
+    <div class="modal-cap" id="m-cap-ar"></div>
+    <button class="copy-cap-btn" id="m-copy-btn" onclick="copyModalCaption()"><span aria-hidden="true">⧉</span> Copy caption</button>
+    <div class="modal-mech" id="m-mech"></div>
+    <div class="status-row" id="m-status-row" onclick="togglePostStatus()" style="margin-top:1rem">
+      <div class="status-box" id="m-status-box"></div>
+      <span class="status-lbl" id="m-status-lbl">Mark as published</span>
+    </div>
+  </div>
+</div>
+
+<script>
+var PHASES=[
+{"key":"ph1","en":"Phase 1 — Awakening","ar":"المرحلة الأولى — الصحوة","dates":"Jul 7 – Jul 31","start":"2026-07-07","end":"2026-07-31","theme":"The crescent appears. Awaken the love before any announcement — the moon motif, a Sufi verse as the hero of the image, and the sound of the circle from within. The Prophet ﷺ is the full moon the campaign waxes toward; concrete, never abstract.","cadence":"~2–3 posts / week","design":"Warm candlelight and grain; hands, claps and shakers from inside the circle. On verse posts the line is the hero of the image — an optional small credit only, never the poet's name in the caption.","types":["من الداخل — faceless atmospheric reel","أبيات — Sufi-verse static (verse is the hero)","محبة — devotional static on a real poem line","ذكريات — archival memories reel","حكايات — Seerah micro-story carousel","القمر — moon-chant static (طلع البدر)","الدعوة — save-the-date"],"rule":"Arabic is primary; the verse is the hero and the caption never names the poet. The moon sign-off «الليلة يكتمل القمر» appears only on the anchor (Jul 31)."},
+{"key":"ph2","en":"Phase 2 — Gathering","ar":"المرحلة الثانية — الاجتماع","dates":"Aug 1 – Aug 21","start":"2026-08-01","end":"2026-08-21","theme":"The gathering forms and the moon waxes. The invitation to 28 August opens, the two confirmed chants surface — the Fatima carousel and بريق المصطفى يشفي العليل — and memories of past nights return. A warm invitation, never an ad.","cadence":"~3–4 posts / week","design":"Archival warmth for the Memories series; plain type for the Fatima carousel and the invitation. Faces present, no one featured.","types":["الدعوة — invitation static","الأنشودة — Fatima carousel (real chant lyrics)","الشفاء — Healing chant static","أبيات — Ibn ʿArabī / Ibn al-Fāriḍ verse","ذكريات — memories reel (parts 2–3)","حكايات — Seerah mercy carousel","من الداخل — within the madīḥ reel"],"rule":"Cairo, venue announced soon — never say ‘tickets’ or ‘register’. The invitation is a door, not an ad. The moon sign-off appears only on the anchor (Aug 21)."},
+{"key":"ph3","en":"Phase 3 — The Night","ar":"المرحلة الثالثة — الليلة","dates":"Aug 22 – Aug 28","start":"2026-08-22","end":"2026-08-28","theme":"The moon reaches fullness. The feed stays substantive — no countdown filler — while the countdown lives in Stories. Faceless BTS of the space being readied, an archival moon-chant peak, and the night itself.","cadence":"Feed posts + nightly Stories","design":"Dark grounds, a gold moon and numerals, the candlelit circle. Stories carry the crescent → full-moon countdown.","types":["من الداخل — before-the-night BTS reel","محبة — Burda mercy static","القمر — archival moon-chant reel (طاطا القمر)","الليلة — day-of static / reel","Stories — crescent → full-moon countdown"],"rule":"Build to the night; nothing promotional. The countdown lives in Stories, not the feed. The moon sign-off appears on the anchors (Aug 27 & 28)."}
+];
+var POSTS={
+"2026-07-07":{"fmt":"Reel","titleAr":"المطلع","titleEn":"The Opening","phase":"ph1","mechanic":"Sound from Inside — a faceless atmospheric reel. Camera at eye level within the circle; no face held; the circle as one.","caption":"قبل أن يُقال شيء، يبدأ الحنين. في الحلقة يجتمع الشوق، وتنتظر القلوب بدرها.","script":{"scene":"Inside the circle, eye level, warm low light.","action":"A slow pass over hands clapping and a shaker moving; no face held; the circle as one.","audio":"Raw sound from within — claps, breath, a first note.","close":"Rest on the whole circle, fade."}},
+"2026-07-10":{"fmt":"Static","titleAr":"محمدٌ سيّد الكونين","titleEn":"Master of Both Worlds","phase":"ph1","mechanic":"Verse is the hero on the visual (no author in the caption). Hero verse: «محمدٌ سيّدُ الكونينِ والثقلينِ / والفريقينِ من عُربٍ ومن عَجَمِ». Optional small credit on the image: البردة.","caption":"هو ﷺ سيّد الخلق أجمعين، ومن حبّه يبدأ كل شيء.","script":null},
+"2026-07-13":{"fmt":"Static","titleAr":"خيرُ خلق الله","titleEn":"Best of All Creation","phase":"ph1","mechanic":"Devotional static anchored to a real poem line. Hero verse on the visual: «فمبلغُ العلمِ فيه أنه بشرٌ / وأنه خيرُ خلقِ الله كلِّهمِ».","caption":"بشرٌ لا كالبشر. محبته ﷺ ليست زيادةً في القلب، بل أصلٌ فيه.","script":null},
+"2026-07-16":{"fmt":"Reel","titleAr":"ذكريات المولد — الجزء الأول","titleEn":"Memories — Part 1","phase":"ph1","mechanic":"Memories — Part 1. Archival footage of the circle forming; original sound only.","caption":"تبدأ الحلقة بواحد، وتكتمل بجمع. صورٌ من ليالٍ مضت، وما زالت في القلب.","script":{"scene":"Archival — the circle forming.","action":"Candles lit, first claps, the room filling; warm grain; camera inside.","audio":"Original recording, unprocessed.","close":"The full circle, soft fade."}},
+"2026-07-19":{"fmt":"Carousel","titleAr":"ليلةٌ لا كالليالي","titleEn":"A Night Unlike Others","phase":"ph1","mechanic":"Seerah micro-story carousel, type-led (no depiction of people). Slides: كانت ليلةً لا كالليالي → وُلد فيها من كان رحمةً للعالمين ﷺ → فأشرق نورٌ لم تعرفه الأرض من قبل → ونحن في ليلة مولده نجدّد ذلك النور. [PLACEHOLDER — narration teaser line pending the show script.]","caption":"في مثل هذه الليلة أشرق البدر على الدنيا. نحكي القصة من أولها، حتى تكتمل ليلتنا.\nOn a night like no other, mercy to the worlds was born ﷺ.","script":null},
+"2026-07-22":{"fmt":"Static","titleAr":"طلع البدر","titleEn":"The Full Moon Rose","phase":"ph1","mechanic":"Moon-motif static. Hero verse on the visual: «طلعَ البدرُ علينا / من ثنيّاتِ الوداعْ».","caption":"بها استقبلته المدينة ﷺ، وبها نستقبل ليلته. هو البدر — والليلة تقترب.","script":null},
+"2026-07-25":{"fmt":"Reel","titleAr":"الإيقاع","titleEn":"The Rhythm","phase":"ph1","mechanic":"Sound from Inside — the 'hands keeping time' shooting note lives here. Extreme close on hands over the duff / clapping; never a face.","caption":"ليست الضربة صوتًا واحدًا، بل قلوبٌ تخفق معًا. كل كفٍّ في الحلقة جزءٌ من الإيقاع.","script":{"scene":"Extreme close on hands over the duff / clapping.","action":"Rhythm builds among many hands; no single hand owns it; never a face.","audio":"Percussion only, raw.","close":"Cut on the peak, to quiet."}},
+"2026-07-28":{"fmt":"Static","titleAr":"صلّوا عليه","titleEn":"Blessings Upon Him","phase":"ph1","mechanic":"Devotional static (salawat). Hero verse on the visual: «يا ربِّ صلِّ وسلِّمْ دائمًا أبدًا / على حبيبك خيرِ الخلق كلِّهمِ».","caption":"كلما صلّينا عليه ازداد النور في القلوب — امتثالًا لأمره سبحانه. صلّوا عليه معنا.","script":null},
+"2026-07-31":{"fmt":"Static","titleAr":"احفظوا الليلة — ٢٨ أغسطس","titleEn":"Save the Night","phase":"ph1","mechanic":"Save-the-date — the date is the hero; venue TBD (القاهرة — المكان يُعلن قريبًا). Anchor beat: carries the moon sign-off «الليلة يكتمل القمر».","caption":"في ليلةٍ نجتمع على حبّه ﷺ. ٢٨ أغسطس · القاهرة — والمكان نعلنه قريبًا. الليلة يكتمل القمر.\nOne night, gathered in love of the Prophet ﷺ. 28 August · Cairo — venue soon.","script":null},
+"2026-08-02":{"fmt":"Static","titleAr":"الدعوة","titleEn":"The Invitation","phase":"ph2","mechanic":"Warm invitation, date as the hero. Venue TBD. Never 'tickets' or 'register' — the invitation is a door.","caption":"مولد ٢٠٢٦ قرُب. ٢٨ أغسطس · القاهرة — ليلة مديحٍ وذكرٍ وجماعةٍ تحب النبي ﷺ. ننتظركم في الحلقة.\nMawlid 2026 draws near. 28 August · Cairo. We're keeping a place for you in the circle.","script":null},
+"2026-08-04":{"fmt":"Carousel","titleAr":"السيدة فاطمة الزهراء","titleEn":"Fatima al-Zahra","phase":"ph2","mechanic":"The one Fatima carousel — stated plainly, real chant lyrics. Slides: السيدة فاطمة الزهراء → بنت النبي ﷺ وحبيبته «فاطمة بضعة مني» → زوجة عليّ، وأمّ الحسن والحسين → the verse. Chant verse on the visual: «هي بنت من؟ هي زوج من؟ هي أم من؟ / من ذا يُداني في الفَخار أباها — هي ومضةٌ من نور عين المصطفى / هادي الشعوب إذا تروم هُداها».","caption":"من أناشيد ليلتنا: قصة السيدة فاطمة الزهراء، بنت المصطفى ﷺ. نحيي بها ذكر آل البيت، فنقترب منه.\nFrom the songs of our night — Sayyida Fatima al-Zahra, daughter of the Prophet ﷺ. In loving his household, we draw nearer to him.","script":null},
+"2026-08-06":{"fmt":"Static","titleAr":"أدينُ بدينِ الحب","titleEn":"The Religion of Love","phase":"ph2","mechanic":"Verse is the hero (no author in caption). Hero verse on the visual: «أدينُ بدينِ الحبِّ أنى توجهت / ركائبُه فالحبُّ ديني وإيماني».","caption":"ودين الحب عندنا يبدأ من حبه ﷺ.","script":null},
+"2026-08-08":{"fmt":"Reel","titleAr":"ذكريات المولد — الجزء الثاني","titleEn":"Memories — Part 2","phase":"ph2","mechanic":"Memories — Part 2. Archival footage of the night at its fullest; original sound only.","caption":"حين تكبر الحلقة يصير الصوت واحدًا، وتبلغ الليلة ذروتها.","script":{"scene":"Archival — the night at its fullest.","action":"Wide / mid shots inside a full room; claps and voices layered; the gathering as one.","audio":"Original full-room sound.","close":"Held wide, fade."}},
+"2026-08-10":{"fmt":"Static","titleAr":"الشفاء — بريق المصطفى","titleEn":"Healing","phase":"ph2","mechanic":"Confirmed chant thread — الشفاء / Healing. Hero line on the visual: «بريقُ المصطفى يشفي العليل». [PLACEHOLDER — full lyrics of بريق المصطفى يشفي العليل to confirm with the group.]","caption":"قربه ﷺ شفاء، وذكره دواء القلوب. والليلة لمن في قلبه علّة شوق.","script":null},
+"2026-08-12":{"fmt":"Carousel","titleAr":"رحمةٌ للمكسورين","titleEn":"Mercy for the Broken","phase":"ph2","mechanic":"Seerah mercy carousel, type-led. Slides: كان إذا رأى مكسورًا جبره → وإذا رأى حزينًا رحمه → ما ردّ محتاجًا، ولا خذل ملهوفًا ﷺ → وما زال ذكره شفاءً لمن أحبّه. [PLACEHOLDER — narration teaser line pending the show script.]","caption":"بريق المصطفى يشفي العليل — لا بالدواء، بل بالرحمة. من جاءه مكسورًا خرج مجبورًا.\nHis ﷺ mercy was medicine: whoever came to him broken, left whole.","script":null},
+"2026-08-14":{"fmt":"Reel","titleAr":"في المديح","titleEn":"Within the Madīḥ","phase":"ph2","mechanic":"Sound from Inside — the 'faces in the madīḥ' shooting note lives here. Show people, highlight no one.","caption":"لا نغني، بل نمدح. وكل حاضرٍ غائبٌ في الكلام. والمكان مفتوح لك.","script":{"scene":"Inside the circle, candlelight.","action":"Several faces lowered, absorbed in the words — show people, highlight no one; hands and shakers between.","audio":"Raw madīḥ from within.","close":"Rest on the gathering, fade."}},
+"2026-08-16":{"fmt":"Static","titleAr":"شربنا على ذكر الحبيب","titleEn":"We Drank in His Memory","phase":"ph2","mechanic":"Verse is the hero (no author in caption). Hero verse on the visual: «شربنا على ذكرِ الحبيبِ مدامةً / سكرنا بها من قبل أن يُخلق الكرمُ».","caption":"حبه ﷺ سُكرٌ لا ينقضي، أقدم من كل شيء.","script":null},
+"2026-08-18":{"fmt":"Reel","titleAr":"ذكريات المولد — الجزء الثالث","titleEn":"Memories — Part 3","phase":"ph2","mechanic":"Memories — Part 3. Archival footage of a past night closing; original sound only.","caption":"آخر الليلة: يهدأ الصوت، ويبقى النور، وتمتلئ القلوب. ونقترب لنحياها من جديد.","script":{"scene":"Archival — the closing of a past night.","action":"Rhythm settles, candles low, faces calm and full; the circle loosening.","audio":"The quieting sound of the night's end.","close":"A last low-lit frame, fade."}},
+"2026-08-21":{"fmt":"Static","titleAr":"أسبوع على الليلة","titleEn":"One Week to the Night","phase":"ph2","mechanic":"Transition into the final week — the date is the hero. Anchor beat: carries the moon sign-off «الليلة يكتمل القمر».","caption":"بقي أسبوع، والبدر يقترب من تمامه. ٢٨ أغسطس · القاهرة — ليلة مديحٍ وذكرٍ ومحبةٍ للنبي ﷺ. الليلة يكتمل القمر.\nOne week to the night. 28 August · Cairo.","script":null},
+"2026-08-23":{"fmt":"Reel","titleAr":"قبل الليلة","titleEn":"Before the Night","phase":"ph3","mechanic":"Faceless BTS reel — the space being readied. Hands only, no faces.","caption":"يُرتَّب المكان، ويُوقَد الشمع، وتنتظر الحلقة أهلها.","script":{"scene":"The space being readied, warm light.","action":"Cushions set in a ring, candles lit, duffs positioned; hands only, no faces.","audio":"Quiet room tone, a distant beat.","close":"A wide of the ready, empty circle."}},
+"2026-08-24":{"fmt":"Static","titleAr":"يا أكرمَ الخلق","titleEn":"Most Generous of Creation","phase":"ph3","mechanic":"Devotional static. Hero verse on the visual (Burda): «يا أكرمَ الخلقِ ما لي مَن ألوذُ به / سواكَ عند حلولِ الحادثِ العَمَمِ».","caption":"حين تضيق القلوب، لا ملجأ إلا محبته ﷺ. اقتربت الليلة.","script":null},
+"2026-08-25":{"fmt":"Reel","titleAr":"قمرُ سيّدنا النبي","titleEn":"The Moon That Is Our Master ﷺ","phase":"ph3","mechanic":"Archival moon-chant peak (past moon-themed performance) — past-archive footage only. One held human moment.","caption":"«طاطا القمر لأحمد ﷺ وانشقّ نصفين». كان القمر يطيعه، وما زلنا نغني له.","script":{"scene":"Archival peak-emotion cut (past moon-themed performance).","action":"The room at its fullest, the moon chant rising; one held human moment.","audio":"Original, raw.","close":"Fade on the full circle."}},
+"2026-08-26":{"fmt":"Reel","titleAr":"الحلقة تنتظر","titleEn":"The Circle Waits","phase":"ph3","mechanic":"Faceless BTS reel — the finished space, lit and still.","caption":"المكان جاهز، والحلقة تنتظر أهلها.","script":{"scene":"The finished space, lit and still.","action":"A last slow move through the empty circle — cushions, candles, the duffs resting.","audio":"Room tone, a single soft note.","close":"Hold on the waiting circle, fade."}},
+"2026-08-27":{"fmt":"Static","titleAr":"غدًا يكتمل القمر","titleEn":"Tomorrow the Moon Is Full","phase":"ph3","mechanic":"One line as the hero. Anchor beat: carries the moon sign-off «غدًا يكتمل القمر».","caption":"غدًا يكتمل القمر. ليلة مديحٍ وذكرٍ ومحبة — ٢٨ أغسطس · القاهرة. نلقاكم في الحلقة.\nTomorrow the moon is full. One night — 28 August · Cairo.","script":null},
+"2026-08-28":{"fmt":"Reel / Static","titleAr":"الليلة","titleEn":"Tonight — The Night Is Here","phase":"ph3","mechanic":"Day-of — the word الليلة as the hero over a candlelit circle. Anchor beat: the moon sign-off fulfilled — «اكتمل القمر». Publish as static or reel.","caption":"الليلة. نجتمع على حبه ﷺ — مديحٌ وذكرٌ وقلوبٌ معًا. اكتمل القمر. القاهرة · ٢٨ أغسطس.\nTonight. Gathered in love of the Prophet ﷺ. The moon is full.","script":null}
+};
+
+var STORIES=[
+{"date":"2026-08-22","num":"٦","line":"ستُّ ليالٍ، والقمر يكبر."},
+{"date":"2026-08-23","num":"٥","line":"خمسُ ليالٍ. صلّوا عليه."},
+{"date":"2026-08-24","num":"٤","line":"أربعُ ليالٍ."},
+{"date":"2026-08-25","num":"٣","line":"ثلاثُ ليالٍ."},
+{"date":"2026-08-26","num":"٢","line":"ليلتان."},
+{"date":"2026-08-27","num":"١","line":"غدًا يكتمل القمر."},
+{"date":"2026-08-28","num":"الليلة","line":"الليلة — القاهرة، المكان والمواعيد يُعلنان قريبًا."}
+];
+function buildStories(){
+  var el=document.getElementById('stories-strip');
+  if(!el||typeof STORIES==='undefined')return;
+  var html='';
+  for(var i=0;i<STORIES.length;i++){
+    var s=STORIES[i];
+    var d=new Date(s.date+'T00:00:00');
+    var ds=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    var full=(s.num.length>2);
+    html+='<div class="story-chip">'
+      +'<div class="story-seal'+(full?' full':'')+'" aria-hidden="true">'+(full?'':s.num)+'</div>'
+      +'<div class="story-txt"><div class="story-line">'+s.line+'</div><div class="story-date">'+ds+'</div></div>'
+      +'</div>';
+  }
+  el.innerHTML=html;
+}
+var EVENT=new Date('2026-08-28T00:00:00');
+var START=new Date('2026-07-07T00:00:00');
+var TOTAL_DAYS=53;
+var currentModalKe
